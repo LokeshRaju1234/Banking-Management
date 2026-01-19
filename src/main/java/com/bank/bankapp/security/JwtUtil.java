@@ -64,7 +64,8 @@ public class JwtUtil
 }
 
  // ✅ THIS WAS MISSING
-    private Claims getAllClaimsFromToken(String token) {
+    private Claims getAllClaimsFromToken(String token) 
+    {
         return Jwts
                 .parserBuilder()
                 .setSigningKey(key)

@@ -29,8 +29,7 @@ public class SecurityConfig {
                 CorsConfiguration config = new CorsConfiguration();
                 config.setAllowedOrigins(List.of(
                     "http://localhost:5500",
-                    "http://127.0.0.1:5500",
-                    "https://bankapp-frontend.onrender.com"
+                    "http://127.0.0.1:5500"
                 ));
                 config.setAllowedMethods(List.of(
                     "GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"
@@ -45,7 +44,6 @@ public class SecurityConfig {
                 sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/auth/**").permitAll()
                 .anyRequest().authenticated()
             )
